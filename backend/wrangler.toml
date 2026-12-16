@@ -18,3 +18,10 @@ preview_id = "3cc4f91320b24936b188f1ac8de53631"
 
 # SALT (for hashing IPs on view-dedupe) is a secret, not a var:
 #   npx wrangler secret put SALT
+
+# Timestamped log of POST /api/visit events (kind, country, ordinal; no IP or
+# visitor id). The dataset is created on first write. Query it with the
+# Analytics Engine SQL API; see README.md "Visit log".
+[[analytics_engine_datasets]]
+binding = "VISITS_LOG"
+dataset = "dwseoh_visits"

@@ -22,6 +22,10 @@
  *   visit:<visitor>         the ordinal this browser was assigned (permanent)
  *   visitrate:<iphash>:<h>  new ordinals minted from this IP this hour (TTL'd)
  *
+ * Every POST /api/visit is also logged, with its time, to the VISITS_LOG
+ * Analytics Engine dataset (if bound). KV only holds counts; the log is where
+ * "when did people visit" lives. See logVisit() and README.md.
+ *
  * Counts are read-modify-write and thus not strictly atomic. That's fine for a
  * personal blog; for high-concurrency accuracy, move counters to a Durable
  * Object. See README.md.
@@ -33,6 +37,8 @@ export interface Env {
   ALLOWED_ORIGINS?: string
   /** Secret used to salt hashed IPs. Set with: wrangler secret put SALT */
   SALT?: string
+  /** Analytics Engine dataset for timestamped visit events. Optional: unbound = no logging. */
+  VISITS_LOG?: AnalyticsEngineDataset
 }
 
 const VIEW_DEDUPE_TTL = 60 * 60 * 12 // 12 hours
@@ -188,6 +194,25 @@ async function handleLikeToggle(req: Request, env: Env, origin: string): Promise
   return json({ likes, liked }, origin)
 }
 
+type VisitKind = 'new' | 'return' | 'throttled'
+
+/**
+ * Record one visit event. Analytics Engine stamps each data point with its
+ * write time, so this is what answers "when". Deliberately no IP and no visitor
+ * id: just the kind, the country Cloudflare resolved, and the ordinal.
+ * writeDataPoint is fire-and-forget and never throws into the request.
+ */
+function logVisit(req: Request, env: Env, kind: VisitKind, ordinal: number): void {
+  if (!env.VISITS_LOG) return
+  try {
+    const country = (req as { cf?: { country?: string } }).cf?.country ?? ''
+    env.VISITS_LOG.writeDataPoint({ indexes: [kind], blobs: [kind, country], doubles: [ordinal] })
+  } catch (err) {
+    // logging must never break the counter, but say so in the Worker logs
+    console.error('visit log write failed:', err)
+  }
+}
+
 /**
  * Site-wide unique-visitor counter.
  *
@@ -210,6 +235,7 @@ async function handleVisit(req: Request, env: Env, origin: string): Promise<Resp
   if (seen) {
     const ordinal = parseInt(seen, 10)
     if (Number.isFinite(ordinal) && ordinal > 0) {
+      logVisit(req, env, 'return', ordinal)
       return json({ ordinal, total: await count(env, VISITS_KEY) }, origin)
     }
   }
@@ -223,6 +249,7 @@ async function handleVisit(req: Request, env: Env, origin: string): Promise<Resp
 
   if (minted >= VISIT_RATE_MAX) {
     const total = await count(env, VISITS_KEY)
+    logVisit(req, env, 'throttled', total)
     return json({ ordinal: total, total, throttled: true }, origin)
   }
 
@@ -233,6 +260,7 @@ async function handleVisit(req: Request, env: Env, origin: string): Promise<Resp
     // 2x the window so an entry can't lapse mid-window and reset the budget
     env.STATS.put(rateKey, String(minted + 1), { expirationTtl: VISIT_RATE_WINDOW * 2 }),
   ])
+  logVisit(req, env, 'new', total)
   return json({ ordinal: total, total }, origin)
 }
 
