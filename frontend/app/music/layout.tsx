@@ -3,8 +3,10 @@ import { instrumentSerif } from '@/app/fonts'
 import { PAGE_TITLE } from './data'
 import './music.css'
 
-const title = `${PAGE_TITLE} — Jamie Seoh`
-const description = 'Original compositions by Jamie Seoh: chamber pieces, sketches and solo works.'
+// Tab title and link-preview (Discord etc.) title share the page's name.
+const title = `Jamie's ${PAGE_TITLE}`
+const description =
+  "Explore original compositions by Jamie! It includes chamber, solo piano, and orchestral pieces. Jamie's roots in Korean music shape his compositions, along with his love of neo-romantic orchestral film scores, minimalist influences, and the warmth of Ghibli."
 
 export const metadata: Metadata = {
   title,

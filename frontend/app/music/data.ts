@@ -93,8 +93,8 @@ export const sections: { key: SectionKey; label: string }[] = [
   // { key: 'arrangement', label: 'Arrangements' },
 ]
 
-/** The page's name. 'Music Work' once performances and arrangements are back. */
-export const PAGE_TITLE = 'Composition Work'
+/** The page's name. 'Music Lab' once performances and arrangements are back. */
+export const PAGE_TITLE = 'Composition Lab'
 
 export const categoryLabel: Record<Category, string> = {
   composition: 'Composition',
