@@ -1,15 +1,18 @@
 import type { Metadata } from 'next'
 import './photos.css'
 
-const title = 'Photos — Jamie Seoh'
+// The tab title and the link-preview (Discord etc.) title differ on purpose.
+// The preview image is ./opengraph-image.png (Next's file convention).
+const title = "Jamie's Flicks"
+const ogTitle = "Jamie's Photography Collection"
 const description =
-  'Photographs by Jamie Seoh, plus moments from hackathons, concerts, talks and races.'
+  'Photographs by Jamie, including moments in nature, street, and events. Shot on Canon EOS R10, iPhone 17.'
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/photos' },
-  openGraph: { title, description, url: '/photos', type: 'website' },
+  openGraph: { title: ogTitle, description, url: '/photos', type: 'website' },
 }
 
 /**
