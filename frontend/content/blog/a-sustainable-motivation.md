@@ -17,9 +17,9 @@ Remember the friends who laughed with you, the nights spent doing what you love,
 
 Once this clicks, you’ll have more than enough motivation to get you out of the loophole, back to your old self: the fruitful version of yourself that you enjoy being. You might perceive yourself as imperfect and full of flaws, but you’re just happy to be… you, and that is enough. 
 
-To keep this momentum, remember Newton: motion resists change. The hardest part is starting and overcoming the initial friction: the self-doubt, jumping to conclusions, or whatever it may be. Once you push past this, consistency carries you. In physics terms, you maintain your your Fnet=0, and you keep moving. Small, repeated actions—routines, journaling, calls to friends, fifteen minutes of reading—keep the cycle alive. And rest. Remember, momentum is not infinite. After all, we’re humans: moral, weak, but yet full of potential. You need to recharge so that your next sprint will be stronger than ever. 
+To keep this momentum, remember Newton: motion resists change. The hardest part is starting and overcoming the initial friction: the self-doubt, jumping to conclusions, or whatever it may be. Once you push past this, consistency carries you. In physics terms, you maintain your Fnet=0, and you keep moving. Small, repeated actions—routines, journaling, calls to friends, fifteen minutes of reading—keep the cycle alive. And rest. Remember, momentum is not infinite. After all, we’re humans: mortal, weak, but yet full of potential. You need to recharge so that your next sprint will be stronger than ever. 
 
-To end, consider this quote from the Ghibli film *The Wind Rises:*
+To end, consider this quote from the Ghibli film *Kiki’s Delivery Service:*
 
 > Stop trying. Take long walks. Look at the scenery. Doze off at noon. Don't even think about flying. And then, pretty soon, you'll be flying again.
 
