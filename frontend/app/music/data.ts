@@ -253,9 +253,10 @@ export const catalogue: Piece[] = [
     key: 'D major',
     instrumentation: 'Flute, Oboe, Clarinet in B♭, Violoncello, Piano',
     description:
-      'A chamber orchestra arrangement of On a Clear Day, bringing new instrumental colours to the original piano piece. Flute, oboe, and clarinet share the melodies, supported by cello and piano, offering a different perspective on its gentle, hopeful character.',
+      'A chamber orchestra arrangement of On a Clear Day, bringing new instrumental colours to the original piano piece. Flute, oboe, and clarinet share the melodies, supported by cello and piano, offering a different perspective on its gentle, hopeful character.\n\nPerformance video: [watch on YouTube](https://youtu.be/Ixljecf1lZ8)',
     featured: true,
     audio: '/audio/on-a-clear-day-chamber.mp3',
+    video: 'https://youtu.be/Ixljecf1lZ8',
     score: 'https://musescore.com/user/41985992/scores/38912399',
   },
   {
