@@ -176,4 +176,26 @@ describe('visits', () => {
     expect(data).toEqual({ ordinal: 20, total: 20, throttled: true })
     expect(store.has('visit:browser-new-xxxx')).toBe(false)
   })
+
+  it('logs each visit to Analytics Engine without IP or visitor id', async () => {
+    const points: AnalyticsEngineDataPoint[] = []
+    env.VISITS_LOG = { writeDataPoint: (p?: AnalyticsEngineDataPoint) => void points.push(p!) }
+    const ip = { 'CF-Connecting-IP': '1.2.3.4' }
+    await call('POST', '/api/visit', { visitor: 'browser-aaaa' }, ip)
+    await call('POST', '/api/visit', { visitor: 'browser-aaaa' }, ip)
+    expect(points).toEqual([
+      { indexes: ['new'], blobs: ['new', ''], doubles: [1] },
+      { indexes: ['return'], blobs: ['return', ''], doubles: [1] },
+    ])
+    expect(JSON.stringify(points)).not.toMatch(/browser-aaaa|1\.2\.3\.4/)
+  })
+
+  it('still counts when the visit log throws', async () => {
+    env.VISITS_LOG = {
+      writeDataPoint: () => {
+        throw new Error('boom')
+      },
+    }
+    expect((await call('POST', '/api/visit', { visitor: 'browser-aaaa' })).data).toEqual({ ordinal: 1, total: 1 })
+  })
 })

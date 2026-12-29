@@ -57,6 +57,40 @@ ever demo the site to a room full of people on one network.
 No migration is needed to add the visitor counter: `site:visits` is absent
 until the first `POST /api/visit`, and a missing key reads as `0`.
 
+### Visit log (when people visited)
+
+KV only stores counts. Every `POST /api/visit` is also written to the
+`dwseoh_visits` [Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/)
+dataset (binding `VISITS_LOG` in `wrangler.toml`), which timestamps each event.
+Each data point holds:
+
+| Column    | Value                                             |
+| --------- | ------------------------------------------------- |
+| `index1`  | `new`, `return` or `throttled`                    |
+| `blob1`   | same as `index1`                                  |
+| `blob2`   | country code from Cloudflare (`""` if unknown)    |
+| `double1` | the ordinal returned                              |
+
+No IP and no visitor id are logged. If the binding is absent (local tests),
+logging is skipped. Analytics Engine keeps data for 3 months.
+
+Query it with the SQL API, using an API token with *Account Analytics: Read*:
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $CF_API_TOKEN" \
+  --data "SELECT timestamp, blob1 AS kind, blob2 AS country, double1 AS ordinal
+          FROM dwseoh_visits ORDER BY timestamp DESC LIMIT 50"
+```
+
+Visits per day:
+
+```sql
+SELECT toDate(timestamp) AS day, count() AS visits,
+       countIf(blob1 = 'new') AS new_visitors
+FROM dwseoh_visits GROUP BY day ORDER BY day DESC
+```
+
 ## Setup
 
 ```bash
